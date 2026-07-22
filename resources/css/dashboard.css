@@ -1,0 +1,337 @@
+/* ==========================================================================
+   داشبورد کاربری ورک‌هاب - نسخه کاملاً هم‌تراز و تراز شده در یک سطح
+   ========================================================================== */
+
+:root {
+    --primary: #2563eb;
+    --primary-dark: #1d4ed8;
+    --primary-light: rgba(37, 99, 235, 0.08);
+    --bg-secondary: #ffffff;
+    --text-primary: #1e293b;
+    --text-secondary: #64748b;
+    --text-muted: #94a3b8;
+    --border-color: rgba(226, 232, 240, 0.8);
+    --shadow-sm: 0 4px 20px -2px rgba(0, 0, 0, 0.03);
+}
+
+/* کانتینر اصلی */
+.dashboard-container {
+    padding: 100px 24px 60px;
+    max-width: 1240px;
+    margin: 0 auto;
+}
+
+/* ساختار گرید دو ستونه هم‌تراز */
+.dashboard-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 30px;
+    align-items: stretch; /* کشیده شدن دو ستون برای اتمام در یک سطح */
+}
+
+/* ===== کارت خوش‌آمدگویی ===== */
+.welcome-hero {
+    grid-column: span 2;
+    background: var(--bg-secondary);
+    border: 1px solid var(--border-color);
+    border-radius: 16px;
+    padding: 24px 32px;
+    margin-bottom: 8px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 20px;
+    box-shadow: var(--shadow-sm);
+}
+
+.welcome-hero h1 {
+    font-size: 1.5rem;
+    font-weight: 800;
+    margin: 0;
+    color: var(--text-primary);
+}
+
+.welcome-hero h1 span {
+    color: var(--primary);
+}
+
+.welcome-hero p {
+    margin: 6px 0 0;
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+}
+
+.btn-profile {
+    background: var(--primary);
+    color: #fff;
+    padding: 11px 24px;
+    border-radius: 12px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    text-decoration: none;
+    transition: all 0.2s ease;
+}
+
+.btn-profile:hover {
+    background: var(--primary-dark);
+    transform: translateY(-2px);
+}
+
+/* ===== ستون راست (کارت‌های بلیت و لیست رزروها) ===== */
+.bookings-card-container {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    height: 100%; /* پر کردن کامل ارتفاع ستون */
+}
+
+/* کارت بلیت */
+.upcoming-ticket {
+    background: var(--bg-secondary);
+    border: 1px solid var(--border-color);
+    border-radius: 16px;
+    padding: 20px 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    box-shadow: var(--shadow-sm);
+    position: relative;
+    overflow: hidden;
+}
+
+.upcoming-ticket::before {
+    content: '';
+    position: absolute;
+    right: 0;
+    top: 0;
+    bottom: 0;
+    width: 5px;
+    background: var(--primary);
+}
+
+/* زمانی که رزروری وجود ندارد خط کناری طوسی ملایم شود */
+.upcoming-ticket[style*="opacity"]::before {
+    background: var(--text-muted);
+}
+
+.ticket-info {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding-right: 8px;
+}
+
+.ticket-icon {
+    font-size: 1.6rem;
+    background: rgba(37, 99, 235, 0.05);
+    color: var(--primary);
+    width: 48px;
+    height: 48px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.ticket-details h4 {
+    font-size: 1.05rem;
+    font-weight: 700;
+    margin: 4px 0 0;
+    color: var(--text-primary);
+}
+
+.ticket-details .upcoming-badge {
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: var(--primary);
+    background: var(--primary-light);
+    padding: 2px 10px;
+    border-radius: 30px;
+    display: inline-block;
+}
+
+/* اصلاح کامل دکمه خاکستری کدر کارت بلیت خالی */
+.btn-ticket-action {
+    background: #0f172a !important; /* تبدیل به مشکی/سرمه‌ای تیره برای کنتراست فوق‌العاده */
+    color: #ffffff !important;
+    padding: 10px 20px;
+    border-radius: 10px;
+    font-size: 0.85rem;
+    font-weight: 700;
+    text-decoration: none;
+    transition: all 0.2s ease;
+    opacity: 1 !important; /* خنثی کردن opacity والد */
+}
+
+.btn-ticket-action:hover {
+    background: var(--primary) !important;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(37, 99, 235, 0.2);
+}
+
+/* کارت اصلی لیست رزروها */
+.bookings-card {
+    background: var(--bg-secondary);
+    border: 1px solid var(--border-color);
+    border-radius: 16px;
+    padding: 24px;
+    box-shadow: var(--shadow-sm);
+    flex-grow: 1; /* این بخش مابقی ارتفاع ستون راست را پر می‌کند */
+    display: flex;
+    flex-direction: column;
+}
+
+.bookings-header h3 {
+    font-size: 1.1rem;
+    font-weight: 800;
+    margin: 0 0 16px;
+    color: var(--text-primary);
+}
+
+/* استایل حالت خالی برای هم‌ترازی با ستون چپ */
+.empty-state {
+    text-align: center;
+    margin: auto 0; /* متمرکز شدن محتوای خالی به صورت عمودی */
+    padding: 40px 20px;
+}
+
+.empty-state .empty-icon {
+    font-size: 3rem;
+    margin-bottom: 12px;
+}
+
+.empty-state h3 {
+    font-size: 1.15rem;
+    color: var(--text-primary);
+    margin-bottom: 6px;
+}
+
+.empty-state p {
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+    margin-bottom: 20px;
+}
+
+/* ===== ستون چپ (سایدبار آمار هم‌تراز) ===== */
+.stats-sidebar {
+    display: flex;
+    flex-direction: column;
+    height: 100%; /* هم‌اندازه شدن با ستون راست */
+}
+
+.stats-sidebar .sidebar-title {
+    font-size: 1.1rem;
+    font-weight: 800;
+    color: var(--text-primary);
+    margin: 0 0 16px;
+}
+
+/* توزیع مساوی فضای کارت‌ها در سایدبار برای اتمام همزمان در یک سطح */
+.sidebar-cards-container {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    flex-grow: 1;
+    justify-content: space-between; /* ایجاد فاصله مساوی عمودی برای تراز نهایی */
+}
+
+.stat-glow-card {
+    background: var(--bg-secondary);
+    border: 1px solid var(--border-color);
+    border-radius: 16px;
+    padding: 18px 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+    flex-grow: 1; /* توزیع یکنواخت ارتفاع کارت‌ها */
+    min-height: 90px;
+    box-shadow: var(--shadow-sm);
+}
+
+.stat-glow-card::before {
+    content: '';
+    position: absolute;
+    right: 0;
+    top: 0;
+    bottom: 0;
+    width: 4px;
+}
+
+/* استایل‌های اختصاصی رنگ مرزها */
+.stat-glow-card.total::before { background: #0f172a; } /* رنگ مشکی برای کل رزروها */
+.stat-glow-card.active::before { background: #10b981; }
+.stat-glow-card.past::before { background: #3b82f6; }
+.stat-glow-card.cancelled::before { background: #ef4444; }
+
+/* اعمال رنگ مشکی برای کارت «کل رزروها» طبق خواسته شما */
+.stat-glow-card.total {
+    background: #0f172a; /* بک‌گراند مشکی شیک */
+    border-color: #0f172a;
+}
+
+.stat-glow-card.total .stat-title {
+    color: #94a3b8; /* متن ملایم‌تر روی بک‌گراند تیره */
+}
+
+.stat-glow-card.total .stat-value {
+    color: #ffffff; /* عدد سفید درخشان */
+}
+
+.stat-glow-card.total .stat-icon-wrapper {
+    background: rgba(255, 255, 255, 0.1); /* آیکون با پس‌زمینه لایت سفید */
+    color: #ffffff;
+}
+
+/* سایر کارت‌های آمار معمولی */
+.stat-glow-card .stat-title {
+    font-size: 0.82rem;
+    font-weight: 700;
+    color: var(--text-muted);
+    margin: 0 0 4px 0;
+}
+
+.stat-glow-card .stat-value {
+    font-size: 1.7rem;
+    font-weight: 800;
+    color: var(--text-primary);
+    margin: 0;
+    line-height: 1;
+}
+
+.stat-glow-card .stat-icon-wrapper {
+    width: 44px;
+    height: 44px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.2rem;
+    flex-shrink: 0;
+}
+
+.stat-glow-card.active .stat-icon-wrapper { background: rgba(16, 185, 129, 0.06); color: #10b981; }
+.stat-glow-card.past .stat-icon-wrapper { background: rgba(59, 130, 246, 0.06); color: #3b82f6; }
+.stat-glow-card.cancelled .stat-icon-wrapper { background: rgba(239, 68, 68, 0.06); color: #ef4444; }
+
+/* ===== ریسپانسیو ===== */
+@media (max-width: 992px) {
+    .dashboard-grid {
+        grid-template-columns: 1fr;
+    }
+    .sidebar-cards-container {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 14px;
+    }
+}
+
+@media (max-width: 576px) {
+    .sidebar-cards-container {
+        grid-template-columns: 1fr;
+    }
+}

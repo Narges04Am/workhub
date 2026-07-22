@@ -1,0 +1,35 @@
+:root {
+    --bg-primary: #f8fafc;
+    --bg-secondary: #ffffff;
+    --bg-navbar: rgba(255,255,255,.95);
+
+    --text-primary: #1e293b;
+    --text-secondary: #475569;
+    --text-muted: #94a3b8;
+
+    --border-color: #e2e8f0;
+
+    --shadow-sm: 0 1px 3px rgba(0,0,0,.06);
+    --shadow-md: 0 4px 20px rgba(0,0,0,.08);
+    --shadow-lg: 0 10px 40px rgba(0,0,0,.12);
+    --shadow-xl: 0 20px 60px rgba(15,23,42,.12);
+
+    --primary: #2563eb;
+    --primary-dark: #1d4ed8;
+    --primary-light: #60a5fa;
+
+    --success: #22c55e;
+    --warning: #eab308;
+    --danger: #ef4444;
+    --orange: #f97316;
+
+    --radius: 12px;
+    --radius-lg: 24px;
+    --radius-full: 9999px;
+
+    --transition: all .3s cubic-bezier(.4,0,.2,1);
+
+    --font: 'IRANSans','Vazir','Tahoma',sans-serif;
+
+    --navbar-height:72px;
+}

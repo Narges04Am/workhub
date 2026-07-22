@@ -1,0 +1,328 @@
+/* ===== صفحه فضاها ===== */
+.spaces-container {
+    padding: 130px 20px 80px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+/* ===== فیلترها ===== */
+.filter-wrapper {
+    background: var(--bg-secondary);
+    border-radius: 20px;
+    padding: 30px 35px;
+    margin-bottom: 50px;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.06);
+    border: 1px solid var(--border-color);
+}
+
+.filter-form {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    gap: 20px 25px;
+}
+
+.filter-item {
+    flex: 1 0 160px;
+    min-width: 150px;
+}
+
+.filter-item label {
+    display: block;
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: var(--text-secondary);
+    margin-bottom: 6px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.filter-item .input-icon {
+    position: relative;
+}
+
+.filter-item .input-icon span {
+    position: absolute;
+    right: 14px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 1.1rem;
+    opacity: 0.5;
+    pointer-events: none;
+}
+
+.filter-item select,
+.filter-item input {
+    width: 100%;
+    padding: 12px 42px 12px 14px;
+    border: 1.5px solid var(--border-color);
+    border-radius: 14px;
+    background: var(--bg-primary);
+    color: var(--text-primary);
+    font-size: 0.95rem;
+    outline: none;
+    appearance: none;
+    -webkit-appearance: none;
+    cursor: pointer;
+    transition: all 0.25s ease;
+}
+
+.filter-item select {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%236b7280' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: left 14px center;
+    background-size: 12px;
+}
+
+.filter-item select:focus,
+.filter-item input:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.12);
+    transform: scale(1.01);
+}
+
+.filter-actions {
+    display: flex;
+    gap: 12px;
+    margin-right: auto;
+}
+
+.filter-actions button,
+.filter-actions .btn-reset {
+    padding: 12px 28px;
+    border: none;
+    border-radius: 40px;
+    font-weight: 700;
+    font-size: 0.9rem;
+    cursor: pointer;
+    transition: all 0.25s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.filter-actions button {
+    background: linear-gradient(135deg, var(--primary), #6c5ce7);
+    color: #fff;
+    box-shadow: 0 4px 15px rgba(108, 92, 231, 0.3);
+}
+
+.filter-actions button:hover {
+    transform: translateY(-2px) scale(1.02);
+    box-shadow: 0 8px 25px rgba(108, 92, 231, 0.4);
+}
+
+.filter-actions .btn-reset {
+    background: transparent;
+    color: var(--text-secondary);
+    border: 1.5px solid var(--border-color);
+}
+
+.filter-actions .btn-reset:hover {
+    background: var(--border-color);
+    color: var(--text-primary);
+    transform: translateY(-2px);
+}
+
+/* ===== کارت‌های فضاها ===== */
+.spaces-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 30px;
+}
+
+.space-card {
+    background: var(--bg-secondary);
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: var(--shadow-sm);
+    border: 1px solid var(--border-color);
+    transition: var(--transition);
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+}
+
+.space-card:hover {
+    transform: translateY(-8px);
+    box-shadow: var(--shadow-lg);
+}
+
+/* ===== تصویر ===== */
+.space-image-wrapper {
+    width: 100%;
+    height: 220px;
+    overflow: hidden;
+    background: #f5f5f5;
+    flex-shrink: 0;
+}
+
+.space-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.4s ease;
+}
+
+.space-card:hover .space-image {
+    transform: scale(1.05);
+}
+
+/* ===== محتوا ===== */
+.space-content {
+    padding: 20px 24px 24px;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.space-content h2 {
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin-bottom: 8px;
+}
+
+.space-content p {
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+    display: flex;
+    justify-content: space-between;
+    padding: 6px 0;
+    border-bottom: 1px solid var(--border-color);
+    margin: 0;
+}
+
+.space-content p:last-of-type {
+    border-bottom: none;
+}
+
+.space-content .price {
+    font-weight: 800;
+    color: var(--primary);
+    font-size: 1rem;
+}
+
+/* ===== وضعیت ===== */
+.status-indicator {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 14px 4px 10px;
+    border-radius: 40px;
+    font-size: 0.75rem;
+    font-weight: 700;
+}
+
+.status-indicator .dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    display: inline-block;
+}
+
+.status-available .dot {
+    background: #22c55e;
+    box-shadow: 0 0 0 2px rgba(34, 197, 94, 0.2);
+}
+.status-available {
+    background: #dcfce7;
+    color: #166534;
+}
+
+.status-booked .dot {
+    background: #ef4444;
+    box-shadow: 0 0 0 2px rgba(239, 68, 68, 0.2);
+}
+.status-booked {
+    background: #fee2e2;
+    color: #991b1b;
+}
+
+/* ===== دکمه ===== */
+.space-footer {
+    margin-top: auto;
+    padding-top: 16px;
+}
+
+.btn-primary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    padding: 12px 20px;
+    background: var(--primary);
+    color: #fff;
+    border: none;
+    border-radius: 12px;
+    font-weight: 700;
+    font-size: 0.9rem;
+    text-decoration: none;
+    transition: all 0.3s ease;
+}
+
+.btn-primary:hover {
+    background: var(--primary-dark);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(37, 99, 235, 0.3);
+}
+
+/* ===== خالی بودن ===== */
+.empty-state {
+    text-align: center;
+    padding: 80px 20px;
+    color: var(--text-secondary);
+    grid-column: 1 / -1;
+}
+
+.empty-state .empty-icon {
+    font-size: 4rem;
+    margin-bottom: 20px;
+    opacity: 0.5;
+}
+
+.empty-state h3 {
+    font-size: 1.5rem;
+    color: var(--text-primary);
+    margin-bottom: 10px;
+}
+
+/* ===== ریسپانسیو ===== */
+@media (max-width: 992px) {
+    .filter-wrapper { padding: 25px 20px; }
+    .filter-item { flex: 1 0 140px; min-width: 120px; }
+}
+
+@media (max-width: 768px) {
+    .spaces-container { padding: 110px 16px 60px; }
+
+    .filter-wrapper { padding: 20px 16px; }
+    .filter-form { flex-direction: column; align-items: stretch; }
+    .filter-item { flex: 1 1 auto; }
+    .filter-actions {
+        margin-right: 0;
+        justify-content: center;
+        margin-top: 10px;
+    }
+    .filter-actions button,
+    .filter-actions .btn-reset {
+        flex: 1;
+        justify-content: center;
+    }
+
+    .spaces-grid { grid-template-columns: 1fr; }
+    .space-image-wrapper { height: 180px; }
+    .space-content { padding: 16px 18px 18px; }
+}
+
+@media (max-width: 480px) {
+    .space-image-wrapper { height: 150px; }
+    .space-content h2 { font-size: 1rem; }
+    .filter-item select,
+    .filter-item input {
+        padding: 10px 38px 10px 14px;
+        font-size: 0.85rem;
+    }
+}

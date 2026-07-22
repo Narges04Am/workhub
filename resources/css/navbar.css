@@ -1,0 +1,375 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@800;900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Vazir:wght@400;600;700;800;900&display=swap');
+
+
+* {
+    font-family: 'Vazir', 'Inter', 'Segoe UI', sans-serif !important;
+}
+
+.navbar {
+    position: fixed;
+    top: 0;
+    right: 0;
+    left: 0;
+    width: 100%;
+    height: var(--navbar-height);
+    background: var(--bg-navbar);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border-color);
+    box-shadow: var(--shadow-sm);
+    z-index: 1000;
+    transition: var(--transition);
+}
+
+.navbar.scrolled {
+    box-shadow: var(--shadow-md);
+}
+
+.navbar .container {
+    max-width: 1320px;
+    height: 100%;
+    margin: 0 auto;
+    padding: 0 25px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.logo {
+    text-decoration: none;
+    font-size: 28px;
+    font-weight: 800;
+    font-family: 'Vazir', 'Inter', 'Segoe UI', sans-serif;
+    flex-shrink: 0;
+    transition: var(--transition);
+    letter-spacing: -1px;
+    position: relative;
+}
+
+.logo .work {
+    color: #2563eb;
+}
+
+.logo .hub {
+    color: #ed651c;
+}
+
+.logo::after {
+    content: '';
+    position: absolute;
+    bottom: -4px;
+    left: 0;
+    width: 0;
+    height: 4px;
+    background: linear-gradient(90deg, #2563eb, #ed651c);
+    transition: width 0.3s ease;
+    border-radius: 3px;
+}
+
+.logo:hover::after {
+    width: 100%;
+}
+
+.logo:hover {
+    transform: translateY(-2px);
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    list-style: none;
+}
+
+.nav-links li {
+    list-style: none;
+}
+
+.nav-links a {
+    position: relative;
+    text-decoration: none;
+    color: var(--text-secondary);
+    font-size: 15px;
+    font-weight: 500;
+    padding: 8px 16px;
+    border-radius: var(--radius-full);
+    transition: var(--transition);
+    font-family: 'Vazir', 'Segoe UI', sans-serif;
+}
+
+.nav-links a::after {
+    display: none;
+}
+
+.nav-links a:hover {
+    color: var(--primary);
+    background: rgba(37, 99, 235, 0.06);
+}
+
+.nav-links a.active {
+    color: var(--primary);
+    background: rgba(37, 99, 235, 0.08);
+}
+.nav-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-shrink: 0;
+    margin-left: -10px; 
+}
+
+.login-btn {
+    text-decoration: none;
+    color: var(--text-secondary);
+    font-size: 15px;
+    font-weight: 500;
+    padding: 8px 30px;
+    border: 1.5px solid var(--border-color);
+    border-radius: 8px;
+    background: var(--bg-secondary);
+    transition: var(--transition);
+    box-shadow: var(--shadow-sm);
+    font-family: 'Vazir', 'Segoe UI', sans-serif;
+}
+
+.login-btn:hover {
+    border-color: var(--primary);
+    color: var(--primary);
+    box-shadow: var(--shadow-md);
+    transform: translateY(-2px);
+}
+
+.dashboard-btn {
+    text-decoration: none;
+    padding: 10px 24px;
+    border-radius: 10px;
+    font-size: 14px;
+    font-weight: 700;
+    transition: var(--transition);
+    font-family: 'Vazir', 'Segoe UI', sans-serif;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: linear-gradient(135deg, #2563eb, #7c3aed);
+    color: #ffffff;
+    box-shadow: 0 4px 14px rgba(37, 99, 235, 0.3);
+    border: none;
+    margin-left: 4px;
+}
+
+.dashboard-btn:hover {
+    transform: translateY(-3px) scale(1.02);
+    box-shadow: 0 8px 28px rgba(37, 99, 235, 0.45);
+    color: #ffffff;
+}
+
+.dashboard-btn:active {
+    transform: translateY(0) scale(0.98);
+}
+
+.dashboard-btn .icon {
+    font-size: 18px;
+    line-height: 1;
+}
+
+
+
+.menu-btn {
+    display: none;
+    justify-content: center;
+    align-items: center;
+    width: 42px;
+    height: 42px;
+    border: 1px solid var(--border-color);
+    background: var(--bg-secondary);
+    border-radius: var(--radius);
+    cursor: pointer;
+    font-size: 22px;
+    color: var(--text-primary);
+    transition: var(--transition);
+}
+
+.menu-btn:hover {
+    border-color: var(--primary);
+}
+
+@media (max-width: 992px) {
+    .nav-links {
+        display: none;
+    }
+    .menu-btn {
+        display: flex;
+    }
+    .navbar .container {
+        padding: 0 18px;
+    }
+}
+
+@media (max-width: 768px) {
+    .navbar .container {
+        padding: 0 16px;
+    }
+    .logo {
+        font-size: 26px;
+    }
+    .login-btn {
+        padding: 8px 16px;
+        font-size: 14px;
+    }
+    .dashboard-btn {
+        padding: 8px 16px;
+        font-size: 13px;
+        border-radius: 8px;
+    }
+    .dashboard-btn .icon {
+        font-size: 16px;
+    }
+    .nav-links.open {
+        display: flex;
+        flex-direction: column;
+        position: absolute;
+        top: var(--navbar-height);
+        right: 0;
+        left: 0;
+        background: var(--bg-secondary);
+        padding: 16px 20px;
+        gap: 4px;
+        border-bottom: 1px solid var(--border-color);
+        box-shadow: var(--shadow-md);
+    }
+    .nav-links.open li a {
+        display: block;
+        width: 100%;
+        padding: 12px 16px;
+        border-radius: var(--radius);
+    }
+}
+
+@media (max-width: 480px) {
+    .logo {
+        font-size: 22px;
+    }
+    .menu-btn {
+        width: 36px;
+        height: 36px;
+        font-size: 18px;
+    }
+    .login-btn {
+        padding: 6px 14px;
+        font-size: 13px;
+    }
+    .dashboard-btn {
+        padding: 6px 14px;
+        font-size: 12px;
+        border-radius: 6px;
+    }
+    .dashboard-btn .icon {
+        font-size: 14px;
+    }
+}
+
+
+.login-btn,
+.dashboard-btn,
+.admin-panel-btn,
+.logout-btn {
+    padding: 10px 24px;
+    border-radius: 10px;
+    font-size: 14px;
+    font-weight: 700;
+    font-family: 'Vazir', 'Segoe UI', sans-serif;
+    transition: all 0.3s ease;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    border: none;
+    cursor: pointer;
+    min-width: 90px;
+    height: 44px;
+    text-decoration: none;
+    margin-left: 4px;
+}
+
+
+.login-btn {
+    background: transparent;
+    color: #2563eb;
+    border: 2px solid #2563eb;
+}
+
+.login-btn:hover {
+    background: #2563eb;
+    color: #ffffff;
+    transform: translateY(-3px);
+}
+
+
+.dashboard-btn {
+    background: linear-gradient(135deg, #2563eb, #7c3aed);
+    color: #ffffff;
+}
+
+.dashboard-btn:hover {
+    transform: translateY(-3px);
+    color: #ffffff;
+}
+
+
+.admin-panel-btn {
+    background: linear-gradient(135deg, #6c6b67, #29231c);
+    color: #ffffff;
+}
+
+.admin-panel-btn:hover {
+    transform: translateY(-3px);
+    color: #ffffff;
+}
+
+
+.logout-btn {
+    background: #dc2626 !important;
+    color: #ffffff !important;
+}
+
+.logout-btn:hover {
+    background: #b91c1c !important;
+    color: #ffffff !important;
+    transform: translateY(-3px);
+}
+
+
+.login-btn:active,
+.dashboard-btn:active,
+.admin-panel-btn:active,
+.logout-btn:active {
+    transform: translateY(0) scale(0.98);
+}
+
+
+@media (max-width: 768px) {
+    .login-btn,
+    .dashboard-btn,
+    .admin-panel-btn,
+    .logout-btn {
+        padding: 8px 16px;
+        font-size: 13px;
+        height: 38px;
+        min-width: 75px;
+    }
+}
+
+@media (max-width: 480px) {
+    .login-btn,
+    .dashboard-btn,
+    .admin-panel-btn,
+    .logout-btn {
+        padding: 6px 12px;
+        font-size: 12px;
+        height: 34px;
+        min-width: 65px;
+        gap: 4px;
+    }
+}
+

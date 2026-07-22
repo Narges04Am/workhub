@@ -1,0 +1,626 @@
+/* ==========================================================
+   Booking Calendar
+========================================================== */
+
+.booking-wrapper{
+    display:grid;
+    grid-template-columns:2fr 1fr;
+    gap:30px;
+    margin-top:40px;
+    align-items:start;
+}
+
+/* =======================
+   Cards
+======================= */
+
+.calendar-card,
+.booking-card{
+
+    background:#fff;
+
+    border-radius:18px;
+
+    padding:25px;
+
+    box-shadow:0 10px 30px rgba(0,0,0,.06);
+
+    border:1px solid #ececec;
+
+}
+
+/* =======================
+   Header
+======================= */
+
+.calendar-header{
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    margin-bottom:25px;
+
+}
+
+.calendar-title{
+
+    text-align:center;
+
+}
+
+.calendar-title h3{
+
+    margin:0;
+
+    font-size:24px;
+
+    font-weight:700;
+
+    color:#1f2937;
+
+}
+
+.calendar-title span{
+
+    display:block;
+
+    margin-top:6px;
+
+    font-size:14px;
+
+    color:#888;
+
+}
+
+.calendar-nav{
+
+    width:42px;
+
+    height:42px;
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    border-radius:50%;
+
+    text-decoration:none;
+
+    background:#f4f6f8;
+
+    color:#333;
+
+    transition:.3s;
+
+}
+
+.calendar-nav:hover{
+
+    background:#1E88E5;
+
+    color:#fff;
+
+}
+/* =======================
+   Week Days
+======================= */
+
+.calendar-weekdays{
+
+    display:grid;
+
+    grid-template-columns:repeat(7,1fr);
+
+    gap:10px;
+
+    margin-bottom:12px;
+
+}
+
+.calendar-weekdays div{
+
+    text-align:center;
+
+    font-weight:700;
+
+    color:#555;
+
+    padding:12px 0;
+
+    font-size:14px;
+
+}
+
+/* =======================
+   Calendar Grid
+======================= */
+
+.calendar-grid{
+
+    display:grid;
+
+    grid-template-columns:repeat(7,1fr);
+
+    gap:10px;
+
+}
+
+/* =======================
+   Calendar Day
+======================= */
+
+.calendar-day{
+
+    min-height:120px;
+
+    border-radius:16px;
+
+    border:1px solid #e8e8e8;
+
+    background:#fff;
+
+    padding:12px;
+
+    display:flex;
+
+    flex-direction:column;
+
+    justify-content:space-between;
+
+    transition:.3s;
+
+    cursor:pointer;
+
+    position:relative;
+
+}
+
+.calendar-day:hover{
+
+    transform:translateY(-4px);
+
+    box-shadow:0 10px 20px rgba(0,0,0,.08);
+
+}
+
+.calendar-day.empty{
+
+    background:transparent;
+
+    border:none;
+
+    box-shadow:none;
+
+    cursor:default;
+
+}
+
+.calendar-day.empty:hover{
+
+    transform:none;
+
+}
+
+/* =======================
+   Day Number
+======================= */
+
+.day-number{
+
+    font-size:20px;
+
+    font-weight:700;
+
+    color:#222;
+
+}
+
+/* =======================
+   Day Price
+======================= */
+
+.day-price{
+
+    margin-top:10px;
+
+    font-size:15px;
+
+    font-weight:700;
+
+    color:#1E88E5;
+
+}
+
+.day-price small{
+
+    display:block;
+
+    margin-top:4px;
+
+    font-size:11px;
+
+    color:#888;
+
+}
+/* =======================
+   Day Status Colors
+======================= */
+
+.calendar-day.available{
+
+    border:2px solid #d9f2e6;
+
+    background:#f8fffb;
+
+}
+
+.calendar-day.available:hover{
+
+    border-color:#22c55e;
+
+}
+
+.calendar-day.full{
+
+    background:#fff5f5;
+
+    border:2px solid #fecaca;
+
+    cursor:not-allowed;
+
+}
+
+.calendar-day.disabled{
+
+    background:#f8f9fa;
+
+    color:#aaa;
+
+    border:2px solid #ececec;
+
+    cursor:not-allowed;
+
+    opacity:.7;
+
+}
+
+/* =======================
+   Today
+======================= */
+
+.calendar-day.today{
+
+    border:2px solid #1E88E5;
+
+}
+
+/* =======================
+   Selected Day
+======================= */
+
+.calendar-day.selected{
+
+    background:#1E88E5;
+
+    border-color:#1E88E5;
+
+    color:#fff;
+
+}
+
+.calendar-day.selected .day-number{
+
+    color:#fff;
+
+}
+
+.calendar-day.selected .day-price{
+
+    color:#fff;
+
+}
+
+.calendar-day.selected .day-price small{
+
+    color:#e8f4ff;
+
+}
+
+/* =======================
+   Status Badge
+======================= */
+
+.day-status{
+
+    display:inline-flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    align-self:flex-start;
+
+    margin-top:12px;
+
+    padding:6px 12px;
+
+    border-radius:999px;
+
+    font-size:12px;
+
+    font-weight:700;
+
+}
+
+.day-status.available{
+
+    background:#dcfce7;
+
+    color:#15803d;
+
+}
+
+.day-status.full{
+
+    background:#fee2e2;
+
+    color:#b91c1c;
+
+}
+
+.day-status.disabled{
+
+    background:#e5e7eb;
+
+    color:#6b7280;
+
+}
+
+/* =======================
+   Transition
+======================= */
+
+.calendar-day,
+.day-status,
+.calendar-nav{
+
+    transition:all .3s ease;
+
+}
+/* =======================
+   Booking Card
+======================= */
+
+.booking-title{
+
+    margin-bottom:20px;
+
+    font-size:22px;
+
+    font-weight:700;
+
+    color:#1f2937;
+
+}
+
+.booking-summary{
+
+    display:flex;
+
+    flex-direction:column;
+
+    gap:15px;
+
+    margin-bottom:25px;
+
+}
+
+.summary-item{
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    padding:14px 16px;
+
+    border:1px solid #ececec;
+
+    border-radius:12px;
+
+    background:#fafafa;
+
+}
+
+.summary-item span{
+
+    color:#666;
+
+    font-size:14px;
+
+}
+
+.summary-item strong{
+
+    color:#1E88E5;
+
+    font-size:15px;
+
+    font-weight:700;
+
+}
+
+/* =======================
+   Form
+======================= */
+
+.form-label{
+
+    font-weight:600;
+
+    margin-bottom:8px;
+
+    color:#333;
+
+}
+
+.form-control,
+.form-select{
+
+    height:50px;
+
+    border-radius:12px;
+
+    border:1px solid #dcdcdc;
+
+    transition:.3s;
+
+}
+
+.form-control:focus,
+.form-select:focus{
+
+    border-color:#1E88E5;
+
+    box-shadow:0 0 0 .2rem rgba(30,136,229,.15);
+
+}
+
+/* =======================
+   Note
+======================= */
+
+.booking-note{
+
+    display:flex;
+
+    align-items:flex-start;
+
+    gap:10px;
+
+    padding:15px;
+
+    margin-top:20px;
+
+    border-radius:12px;
+
+    background:#eef7ff;
+
+    color:#0d47a1;
+
+    font-size:14px;
+
+    line-height:1.8;
+
+}
+
+.booking-note i{
+
+    margin-top:3px;
+
+    color:#1E88E5;
+
+}
+
+/* =======================
+   Button
+======================= */
+
+.booking-btn{
+
+    height:52px;
+
+    border:none;
+
+    border-radius:12px;
+
+    background:#1E88E5;
+
+    color:#fff;
+
+    font-size:16px;
+
+    font-weight:700;
+
+    transition:.3s;
+
+}
+
+.booking-btn:hover{
+
+    background:#1565c0;
+
+    transform:translateY(-2px);
+
+}
+
+/* =======================
+   Responsive
+======================= */
+
+@media (max-width:992px){
+
+    .booking-wrapper{
+
+        grid-template-columns:1fr;
+
+    }
+
+}
+
+@media (max-width:768px){
+
+    .calendar-grid{
+
+        gap:6px;
+
+    }
+
+    .calendar-day{
+
+        min-height:90px;
+
+        padding:8px;
+
+    }
+
+    .day-number{
+
+        font-size:16px;
+
+    }
+
+    .day-price{
+
+        font-size:12px;
+
+    }
+
+    .calendar-weekdays div{
+
+        font-size:12px;
+
+        padding:8px 0;
+
+    }
+
+    .calendar-title h3{
+
+        font-size:18px;
+
+    }
+
+    .calendar-card,
+    .booking-card{
+
+        padding:18px;
+
+    }
+
+}

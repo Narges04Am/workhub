@@ -1,0 +1,14 @@
+@import "./root.css";
+@import "./navbar.css";
+@import "./footer.css";
+@import "./home.css";
+@import "./auth.css";
+@import "./admin.css";
+@import "./spaces.css";
+@import "./about.css";
+@import "./contact.css";
+@import "./dashboard.css";
+@import "./booking-calendar.css";
+@tailwind base;
+@tailwind components;
+@tailwind utilities;

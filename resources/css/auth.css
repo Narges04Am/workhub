@@ -1,0 +1,302 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;600;700;800;900&display=swap');
+
+* {
+    font-family: 'Vazirmatn', 'Inter', 'Segoe UI', sans-serif !important;
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    min-height: 100vh;
+}
+
+.login-page {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: var(--bg-primary);
+    padding: 40px 20px;
+    position: relative;
+}
+
+.login-logo {
+    position: absolute;
+    top: 5px;
+    right: 30px;
+    text-decoration: none;
+    font-size: 34px;
+    font-weight: 800;
+    color: var(--text-primary);
+    transition: var(--transition);
+    z-index: 10;
+}
+
+.login-logo:hover {
+    transform: scale(1.05);
+}
+
+.login-card {
+    position: relative;
+    padding: 40px;
+    padding-top: 30px;
+    border-radius: 24px;
+    background: #ffffff;
+    width: 100%;
+    max-width: 480px;
+    margin: 0 auto;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.08);
+}
+
+.login-card::before {
+    content: "";
+    position: absolute;
+    inset: -2px;
+    border-radius: inherit;
+    background: linear-gradient(135deg, #3b82f6, #60a5fa, #93c5fd, #3b82f6);
+    z-index: -1;
+}
+
+.login-card h2 {
+    text-align: center;
+    color: var(--text-primary);
+    font-size: 2rem;
+    margin-bottom: 10px;
+}
+
+.login-card > p {
+    text-align: center;
+    color: var(--text-secondary);
+    margin-bottom: 30px;
+}
+
+.form-group {
+    position: relative;
+    margin-bottom: 25px;
+}
+
+.form-group input[type="text"],
+.form-group input[type="email"],
+.form-group input[type="password"] {
+    width: 100%;
+    height: 55px;
+    padding: 20px 15px 8px;
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius);
+    background: var(--bg-secondary);
+    font-size: 15px;
+    color: var(--text-primary);
+    transition: var(--transition);
+}
+
+.form-group input:focus {
+    outline: none;
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+}
+
+.form-group label {
+    position: absolute;
+    right: 15px;
+    top: 17px;
+    background: var(--bg-secondary);
+    padding: 0 6px;
+    color: var(--text-muted);
+    pointer-events: none;
+    transition: 0.25s ease;
+}
+
+.form-group input:focus + label,
+.form-group input:not(:placeholder-shown) + label {
+    top: -10px;
+    font-size: 12px;
+    color: var(--primary);
+}
+
+.remember {
+    margin: 20px 0;
+}
+
+.checkbox-label {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    cursor: pointer;
+    font-size: 14px;
+    color: var(--text-secondary);
+    user-select: none;
+}
+
+.checkbox-label input {
+    display: none;
+}
+
+.checkmark {
+    width: 20px;
+    height: 20px;
+    border: 2px solid var(--border-color);
+    border-radius: 6px;
+    background: var(--bg-primary);
+    transition: 0.25s ease;
+    flex-shrink: 0;
+    position: relative;
+}
+
+.checkbox-label input:checked + .checkmark {
+    background: var(--primary);
+    border-color: var(--primary);
+}
+
+.checkbox-label input:checked + .checkmark::after {
+    content: "✓";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    color: #fff;
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.checkbox-label:hover .checkmark {
+    border-color: var(--primary);
+}
+
+.forgot-password {
+    display: inline-block;
+    margin-bottom: 20px;
+    color: var(--primary);
+    text-decoration: none;
+    transition: var(--transition);
+}
+
+.forgot-password:hover {
+    color: var(--primary-dark);
+}
+
+.login-button {
+    width: 100%;
+    height: 50px;
+    border: none;
+    border-radius: var(--radius);
+    background: var(--primary);
+    color: #fff;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.login-button:hover {
+    background: var(--primary-dark);
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-md);
+}
+
+.register-link {
+    text-align: center;
+    margin-top: 25px;
+    color: var(--text-secondary);
+}
+
+.register-link a {
+    color: var(--primary);
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.register-link a:hover {
+    color: var(--primary-dark);
+}
+
+.error {
+    color: var(--danger);
+    font-size: 13px;
+    margin-top: 6px;
+}
+
+.floating-home {
+    position: fixed;
+    bottom: 25px;
+    left: 25px;
+    background: var(--primary);
+    width: 58px;
+    height: 58px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 15px rgba(59, 130, 246, 0.4);
+    transition: var(--transition);
+    z-index: 1000;
+    text-decoration: none;
+}
+
+.floating-home:hover {
+    transform: scale(1.1);
+    box-shadow: 0 8px 30px rgba(59, 130, 246, 0.5);
+}
+
+.floating-home .home-icon {
+    font-size: 28px;
+    color: #ffffff;
+    line-height: 1;
+}
+
+@media (max-width: 576px) {
+    .login-page {
+        padding: 30px 16px;
+    }
+    .login-logo {
+        top: 5px;
+        right: 20px;
+        font-size: 28px;
+    }
+    .login-card {
+        padding: 30px 20px;
+        padding-top: 25px;
+    }
+    .login-card h2 {
+        font-size: 1.6rem;
+    }
+    .floating-home {
+        width: 50px;
+        height: 50px;
+        bottom: 15px;
+        left: 15px;
+    }
+    .floating-home .home-icon {
+        font-size: 24px;
+    }
+}
+
+@media (max-width: 400px) {
+    .login-page {
+        padding: 20px 12px;
+    }
+    .login-logo {
+        top: 5px;
+        right: 15px;
+        font-size: 24px;
+    }
+    .login-card {
+        padding: 25px 16px;
+        padding-top: 20px;
+    }
+    .login-card h2 {
+        font-size: 1.3rem;
+    }
+    .floating-home {
+        width: 44px;
+        height: 44px;
+        bottom: 12px;
+        left: 12px;
+    }
+    .floating-home .home-icon {
+        font-size: 20px;
+    }
+}
