@@ -49,7 +49,7 @@ class SpaceController extends Controller
             });
         }
 
-        $spaces = $spaces->latest()->paginate(12);
+        $spaces = $spaces->withCount('bookings')->latest()->paginate(12);
 
         return view('spaces.index', compact('spaces'));
     }
@@ -90,7 +90,7 @@ class SpaceController extends Controller
             $query->where('name', 'like', '%' . $request->q . '%');
         }
 
-        $spaces = $query->latest()->take(12)->get();
+        $spaces = $query->withCount('bookings')->latest()->take(12)->get();
 
         if ($request->ajax() || $request->wantsJson()) {
             return response()->json([
@@ -520,6 +520,7 @@ class SpaceController extends Controller
             ->where('id', '!=', $space->id)
             ->where('capacity', '>=', $space->capacity - 2)
             ->where('capacity', '<=', $space->capacity + 2)
+            ->withCount('bookings')
             ->latest()
             ->take(4)
             ->get();

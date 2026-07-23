@@ -149,19 +149,7 @@
                             $priceUnit = '';
                         }
                         
-                        $features = [];
-                        if ($space->type == 'desk') 
-                        {
-                            $features = ['WiFi', 'برق'];
-                        } 
-                        elseif ($space->type == 'meeting_room')
-                        {
-                            $features = ['WiFi', 'نمایشگر', 'ویدئوکنفرانس', 'تخته وایت‌برد'];
-                        }
-                        elseif ($space->type == 'private_office') 
-                        {
-                            $features = ['وایفای', 'کافی‌شاپ', 'پارکینگ'];
-                        }
+             
                     @endphp
                     
                     <div class="space-card">
@@ -179,10 +167,8 @@
                             </div>
                             <p>{{ $description }}</p>
                             <div class="space-info">
-                                <span>👥 {{ $space->capacity }} نفر</span>
-                                @foreach($features as $feature)
-                                    <span>✅ {{ $feature }}</span>
-                                @endforeach
+                                <span> {{ $space->capacity }} نفر</span>
+                  
                             </div>
                             <div class="space-footer">
                                 <div class="price-wrapper">

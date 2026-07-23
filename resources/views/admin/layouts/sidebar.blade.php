@@ -19,13 +19,11 @@
 
         <ul>
 
+         
             <li>
-                <a href="{{ route('admin.dashboard') }}"
-                   class="{{ request()->routeIs('admin.dashboard') ? 'active' : '' }}">
-
-                    <span class="icon">📊</span>
-                    <span>داشبورد</span>
-
+                <a href="{{ route('admin.dashboard') }}">
+                    <span class="icon"><img src="{{ asset('images/icons/dashboard.png') }}" alt="داشبورد" width="20"></span>
+                    داشبورد
                 </a>
             </li>
 
@@ -33,7 +31,7 @@
                 <a href="{{ route('admin.spaces.index') }}"
                    class="{{ request()->routeIs('admin.spaces.*') ? 'active' : '' }}">
 
-                    <span class="icon">🏢</span>
+                    <span class="icon"><img src="{{ asset('images/icons/office.png') }}" alt="فضا" width="20"></span>
                     <span>فضاها</span>
 
                 </a>
@@ -43,7 +41,7 @@
                 <a href="{{ route('admin.bookings.index') }}"
                    class="{{ request()->routeIs('admin.bookings.*') ? 'active' : '' }}">
 
-                    <span class="icon">📅</span>
+                    <span class="icon"><img src="{{ asset('images/icons/booking.png') }}" alt="رزرو" width="20"></span>
                     <span>رزروها</span>
 
                 </a>
@@ -53,7 +51,7 @@
                 <a href="{{ route('admin.users.index') }}"
                    class="{{ request()->routeIs('admin.users.*') ? 'active' : '' }}">
 
-                    <span class="icon">👥</span>
+                    <span class="icon"><img src="{{ asset('images/icons/users.png') }}" alt="کاربران" width="20"></span>
                     <span>کاربران</span>
 
                 </a>
@@ -62,7 +60,10 @@
             
             <li>
                 <a href="{{ route('admin.contacts.index') }}" class="block px-4 py-2 hover:bg-gray-100 dark:hover:bg-gray-700 rounded">
-                    📩 پیام‌های تماس
+                    <span class="icon"><img src="{{ asset('images/icons/message1.png') }}" alt="پیام ها" width="20"></span>
+                    <span>پیام ها</span>
+    
+
                     @php
                     $unreadCount = App\Models\Contact::where('is_read', false)->count();
                     @endphp

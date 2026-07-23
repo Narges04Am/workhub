@@ -85,6 +85,7 @@
             display: flex;
             gap: 10px;
             flex-wrap: wrap;
+            align-items: center;
         }
         .btn-profile {
             background: var(--primary);
@@ -122,6 +123,37 @@
             border-color: var(--primary);
             color: var(--primary);
             background: var(--primary-light);
+        }
+        .btn-profile-sm {
+            background: var(--bg-white);
+            border: 1px solid var(--border-color);
+            color: var(--text-secondary);
+            padding: 8px 18px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 13px;
+            transition: all 0.25s;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .btn-profile-sm:hover {
+            border-color: var(--primary);
+            color: var(--primary);
+            background: var(--primary-light);
+        }
+        .btn-profile-sm .avatar {
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            background: var(--primary);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 12px;
         }
 
         .alert {
@@ -498,6 +530,10 @@
                     </div>
                     <div class="welcome-actions">
                         <a href="{{ route('spaces.index') }}" class="btn-outline-sm">🔍 جستجوی فضا</a>
+                        <a href="{{ route('profile.edit') }}" class="btn-profile-sm">
+                            <span class="avatar">{{ substr(auth()->user()->name, 0, 1) }}</span>
+                            پروفایل
+                        </a>
                     </div>
                 </div>
 
@@ -544,7 +580,6 @@
                                     </div>
                                 </div>
                             </div>
-                   
                         </div>
                     @else
                         <div class="upcoming-ticket" style="opacity:0.7;">

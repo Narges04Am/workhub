@@ -11,7 +11,6 @@ class HomeController extends Controller
     {
         $query = Space::where('is_active', true);
 
-
         if ($request->filled('type') && $request->type != '' && $request->type != 'all') {
             $query->where('type', $request->type);
         }
@@ -29,14 +28,13 @@ class HomeController extends Controller
             });
         }
 
-
         $hasFilter = $request->hasAny(['type', 'capacity', 'date']) && 
                      ($request->filled('type') || $request->filled('capacity') || $request->filled('date'));
 
         if ($hasFilter) {
-            $featuredSpaces = $query->latest()->get();
+            $featuredSpaces = $query->withCount('bookings')->latest()->get();
         } else {
-            $featuredSpaces = $query->latest()->take(6)->get();
+            $featuredSpaces = $query->withCount('bookings')->latest()->take(6)->get();
         }
 
         $typeLabels = [

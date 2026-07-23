@@ -2,13 +2,9 @@
 
 namespace App\Models;
 
-// use Illuminate\Contracts\Auth\MustVerifyEmail;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
-use App\Models\Booking;
-use App\Models\Space;
-use App\Models\User;
 
 class User extends Authenticatable
 {
@@ -17,7 +13,9 @@ class User extends Authenticatable
     protected $fillable = [
         'name',
         'email',
+        'phone',
         'password',
+        'role',
     ];
 
     protected $hidden = [
@@ -47,7 +45,7 @@ class User extends Authenticatable
     {
         return $this->bookings()
             ->where('space_id', $space->id)
-            ->whereIn('status', ['paid', 'confirmed', 'completed'])
+            ->whereIn('status', ['paid', 'confirmed', 'approved', 'completed'])
             ->exists();
     }
 }

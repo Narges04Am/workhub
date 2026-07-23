@@ -13,7 +13,6 @@
     <main>
         <div class="spaces-container">
 
-            {{-- فیلترها --}}
             <div class="filter-wrapper">
                 <form action="{{ url('/spaces') }}" method="GET" class="filter-form">
 
@@ -46,7 +45,7 @@
                         <label for="date">تاریخ</label>
                         <div class="input-icon">
                             <span>📆</span>
-                            <input type="date" name="date" id="date" value="{{ request('date') }}">
+                            <input type="text" name="date" id="date"  value="{{ request('date') ?? '' }}">
                         </div>
                     </div>
 
@@ -58,19 +57,16 @@
                 </form>
             </div>
 
-            {{-- لیست فضاها --}}
             <div class="spaces-grid">
 
                 @forelse($spaces as $s)
 
                     <div class="space-card">
 
-                        {{-- تصویر --}}
                         <div class="space-image-wrapper">
                             <img src="{{ $s->image_url }}" alt="{{ $s->name }}" class="space-image">
                         </div>
 
-                        {{-- محتوای کارت --}}
                         <div class="space-content">
 
                             <h2>{{ $s->name }}</h2>
@@ -90,7 +86,6 @@
                                 {{ $s->capacity }} نفر
                             </p>
 
-                            {{-- قیمت بر اساس نوع فضا --}}
                             @if($s->type === 'meeting_room')
                                 <p>
                                     <strong>قیمت هر ساعت:</strong>
@@ -112,7 +107,6 @@
                                 </p>
                             @endif
 
-                            {{-- ===== وضعیت (اصلاح شده با is_active) ===== --}}
                             <p>
                                 <strong>وضعیت:</strong>
                                 @if($s->is_active)
@@ -156,6 +150,19 @@
         document.getElementById('menuBtn')?.addEventListener('click', function() {
             document.querySelector('.nav-links')?.classList.toggle('open');
         });
+
+        const dateInput = document.getElementById('date');
+        if (dateInput) {
+            dateInput.addEventListener('focus', function() {
+                this.type = 'date';
+            });
+            dateInput.addEventListener('blur', function() {
+                if (!this.value) {
+                    this.type = 'text';
+                    this.placeholder = 'سال/ماه/روز';
+                }
+            });
+        }
     </script>
 
 </body>

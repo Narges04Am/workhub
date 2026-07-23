@@ -12,18 +12,20 @@ class DashboardController extends Controller
     public function index()
     {
         $usersCount = User::count();
-
         $spacesCount = Space::count();
-
         $bookingsCount = Booking::count();
-
         $activeSpaces = Space::where('is_active', true)->count();
+        $recentBookings = Booking::with(['user', 'space'])
+            ->latest()
+            ->take(10)
+            ->get();
 
         return view('admin.dashboard.index', compact(
             'usersCount',
             'spacesCount',
             'bookingsCount',
-            'activeSpaces'
+            'activeSpaces',
+            'recentBookings'
         ));
     }
 }

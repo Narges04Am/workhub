@@ -570,6 +570,22 @@
             .star-rating label {
                 font-size: 1.8em;
             }
+       }
+        .reviews-header {
+        margin-bottom: 20px;
+        }
+        .section-title {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font-size: 24px;
+        font-weight: 700;
+        color: #1e293b;
+        }
+        .title-icon {
+            width: 30px;
+            height: 30px;
+            display: inline-block;
         }
     </style>
 </head>
@@ -621,14 +637,14 @@
 
                 <div class="info-grid">
                     <div class="info-card">
-                        <small>👥 ظرفیت</small>
+                        <small> ظرفیت</small>
                         <div class="price">{{ $space->capacity }}</div>
                         <span class="unit">نفر</span>
                     </div>
 
                     @if($space->price_per_hour && $space->price_per_hour > 0)
                         <div class="info-card">
-                            <small>💰 قیمت ساعتی</small>
+                            <small> قیمت ساعتی</small>
                             <div>
                                 <span class="price">{{ number_format($space->price_per_hour) }}</span>
                                 <span class="unit">تومان</span>
@@ -638,7 +654,7 @@
 
                     @if($space->price_per_day && $space->price_per_day > 0)
                         <div class="info-card">
-                            <small>💰 قیمت روزانه</small>
+                            <small> قیمت روزانه</small>
                             <div>
                                 <span class="price">{{ number_format($space->price_per_day) }}</span>
                                 <span class="unit">تومان</span>
@@ -648,7 +664,7 @@
 
                     @if($space->price_per_month && $space->price_per_month > 0)
                         <div class="info-card">
-                            <small>💰 قیمت ماهانه</small>
+                            <small> قیمت ماهانه</small>
                             <div>
                                 <span class="price">{{ number_format($space->price_per_month) }}</span>
                                 <span class="unit">تومان</span>
@@ -679,8 +695,11 @@
         </div>
 
         <div class="reviews-section">
-            <div class="reviews-header">
-                <h2>💬 نظرات کاربران</h2>
+          <div class="reviews-header">
+                <h2 class="section-title">
+                    <img src="{{ asset('images/icons/comment.png') }}" alt="نظرات" class="title-icon">
+                            نظرات کاربران
+                </h2>
             </div>
 
             <div class="reviews-grid">
@@ -711,7 +730,7 @@
                                     @csrf
                                     @method('DELETE')
                                     <button type="submit" class="delete-review-btn" onclick="return confirm('آیا مطمئن هستید؟')">
-                                        🗑️ حذف نظر
+                                         حذف نظر
                                     </button>
                                 </form>
                             @endif
@@ -764,7 +783,7 @@
                             @enderror
 
                             <button type="submit" class="submit-review-btn">
-                                📨 ارسال نظر
+                                 ارسال نظر
                             </button>
                         </form>
                     </div>

@@ -636,17 +636,19 @@
 
                     <h4 class="booking-title">📋 اطلاعات رزرو</h4>
 
-                    <div class="booking-summary">
-                        <div class="summary-item">
-                            <span>📅 تاریخ انتخاب شده</span>
-                            <strong id="selectedDate">انتخاب نشده</strong>
-                        </div>
-                        <div class="summary-item">
-                            <span>💰 مبلغ</span>
-                            <strong id="selectedPrice">-</strong>
+                    <div style="background: #f8fafc; border-radius: 12px; padding: 14px 16px; margin-bottom: 18px;">
+                        <div style="margin-bottom: 8px;">
+                            <div style="color: #64748b; font-weight: 500; font-size: 12px; margin-bottom: 2px;">تاریخ</div>
+                            <p id="selectedDate" style="color: #1f2937; font-weight: 700; font-size: 16px;">-</p>
+
+                    </div>  
+
+                    <div style="border-top: 1px solid #e2e8f0; padding-top: 8px;">
+                        <div style="color: #64748b; font-weight: 500; font-size: 12px; margin-bottom: 2px;">هزینه</div>
+                            <p id="selectedPrice" style="color: #1f2937; font-weight: 700; font-size: 16px;">-</p>
                         </div>
                     </div>
-
+                    
                     <input type="hidden" name="start_date" id="start_date" value="{{ old('start_date') }}">
                     <input type="hidden" name="selected_month" id="selected_month" value="{{ old('selected_month') }}">
                     <input type="hidden" name="selected_year" id="selected_year" value="{{ old('selected_year') }}">
@@ -654,9 +656,9 @@
 
                     <input type="hidden" name="start_time" id="start_time" value="{{ old('start_time') }}">
                     <input type="hidden" name="end_time" id="end_time" value="{{ old('end_time') }}">
+                        <div style="font-weight:600;color:#475569;font-size:15px;margin-bottom:8px;padding-right:15px;">📌 نوع رزرو</div>
 
                     <div class="form-group">
-                        <div style="font-weight:600;color:#475569;font-size:15px;margin-bottom:8px;padding-right:15px;">📌 نوع رزرو</div>
                         <select name="booking_type" id="booking_type" class="form-select" required onchange="toggleCalendar()">
                             <option value="">انتخاب کنید</option>
                             @if($space->type == 'private_office')
@@ -674,7 +676,7 @@
                     </div>
 
                     <div class="booking-note mt-4">
-                        <span style="font-size: 18px;">💡</span>
+                        <span style="font-size: 18px;"></span>
                         <span id="noteText">ابتدا یک روز از تقویم انتخاب کنید.</span>
                     </div>
 

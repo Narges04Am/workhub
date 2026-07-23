@@ -1,4 +1,3 @@
-
 document.addEventListener('DOMContentLoaded', function() {
     const menuBtn = document.getElementById('menuBtn');
     const navLinks = document.querySelector('.nav-links');
@@ -20,8 +19,6 @@ document.addEventListener('DOMContentLoaded', function() {
         });
     });
 });
-
-
 
 document.addEventListener('DOMContentLoaded', function() {
     const tabs = document.querySelectorAll('.search-tabs .tab');
@@ -47,34 +44,6 @@ document.addEventListener('DOMContentLoaded', function() {
         });
     });
 });
-
-
-
-
-function toggleTheme() {
-    const html = document.documentElement;
-    const currentTheme = html.getAttribute('data-theme');
-    const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
-
-    html.setAttribute('data-theme', newTheme);
-    localStorage.setItem('theme', newTheme);
-
-    const themeBtn = document.getElementById('themeBtn');
-    if (themeBtn) {
-        themeBtn.textContent = newTheme === 'dark' ? '☀️' : '🌙';
-    }
-}
-
-document.addEventListener('DOMContentLoaded', function() {
-    const savedTheme = localStorage.getItem('theme') || 'light';
-    document.documentElement.setAttribute('data-theme', savedTheme);
-
-    const themeBtn = document.getElementById('themeBtn');
-    if (themeBtn) {
-        themeBtn.textContent = savedTheme === 'dark' ? '☀️' : '🌙';
-    }
-});
-
 
 
 
@@ -118,9 +87,6 @@ document.addEventListener('DOMContentLoaded', function() {
     });
 });
 
-
-
-
 document.addEventListener('DOMContentLoaded', function() {
     const scrollLinks = document.querySelectorAll('a[href^="#"]');
 
@@ -143,9 +109,6 @@ document.addEventListener('DOMContentLoaded', function() {
         });
     });
 });
-
-
-
 
 document.addEventListener('DOMContentLoaded', function() {
     const sections = document.querySelectorAll('section[id]');
@@ -172,16 +135,11 @@ document.addEventListener('DOMContentLoaded', function() {
     }
 });
 
-
-
-
 document.addEventListener('DOMContentLoaded', function() {
     const searchForm = document.querySelector('.search-form');
 
     if (searchForm) {
         searchForm.addEventListener('submit', function(e) {
-            e.preventDefault();
-
             const inputs = this.querySelectorAll('input, select');
             let isValid = true;
 
@@ -194,24 +152,13 @@ document.addEventListener('DOMContentLoaded', function() {
                 }
             });
 
-            if (isValid) {
-                // Collect form data
-                const formData = {};
-                inputs.forEach(function(input) {
-                    const label = input.closest('.form-group')?.querySelector('label');
-                    const key = label ? label.textContent : input.name;
-                    formData[key] = input.value;
-                });
-
-                console.log('Search Data:', formData);
-                alert('جستجو با موفقیت انجام شد!');
-            } else {
+            if (!isValid) {
+                e.preventDefault();
                 alert('لطفاً همه فیلدها را پر کنید.');
             }
         });
     }
 });
-
 
 document.addEventListener('DOMContentLoaded', function() {
     const navbar = document.querySelector('.navbar');
@@ -227,11 +174,7 @@ document.addEventListener('DOMContentLoaded', function() {
     }
 });
 
-
-
-
 document.addEventListener('DOMContentLoaded', function() {
-    // Close mobile menu with Escape key
     document.addEventListener('keydown', function(e) {
         if (e.key === 'Escape') {
             const navLinks = document.querySelector('.nav-links');
@@ -255,8 +198,6 @@ document.addEventListener('DOMContentLoaded', function() {
         });
     });
 });
-
-
 
 console.log('%c 🚀 ورک‌هاب - فضای کار اشتراکی ',
     'background: #2563eb; color: white; font-size: 16px; padding: 10px 20px; border-radius: 8px;');
