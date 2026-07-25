@@ -23,12 +23,13 @@
         <div class="form-grid">
 
             <div class="form-group">
-                نام فضا
+                <span class="field-title">نام فضا</span>
                 <input type="text" name="name" class="form-control" placeholder="مثلا اتاق جلسات" required>
             </div>
 
             <div class="form-group">
-                نوع فضا
+                
+                <span class="field-title">نوع فضا</span>
                 <select name="type" id="spaceType" class="form-control" required>
                     <option value="">نوع فضا را انتخاب کنید...</option>
                     <option value="desk">میز اشتراکی</option>
@@ -38,12 +39,12 @@
             </div>
 
             <div class="form-group">
-                ظرفیت
+                <span class="field-title">ظرفیت</span>
                 <input type="number" name="capacity" class="form-control" min="1" value="1" placeholder="ظرفیت" required>
             </div>
 
             <div class="form-group">
-                وضعیت
+                <span class="field-title">وضعیت</span>
                 <select name="is_active" class="form-control">
                     <option value="1">فعال</option>
                     <option value="0">غیرفعال</option>
@@ -54,7 +55,7 @@
 
         <div class="form-group" style="margin-top:10px;">
             <!-- <label style="display:block; font-weight:600; margin-bottom:6px; font-size:14px; color:#1e293b;">تصویر فضا</label> -->
-             تصویر فضا
+            <span class="field-title">تصویر فضا</span>
             <input type="file" name="image" class="form-control" accept="image/*" style="padding:8px;">
             <p style="color:#94a3b8; font-size:12px; margin-top:6px;">فرمت‌های مجاز: JPG, PNG, WEBP | حداکثر حجم: ۲ مگابایت</p>
         </div>
@@ -308,6 +309,16 @@
             justify-content: center;
         }
     }
+    .field-title {
+        display: block !important;
+        font-weight: 600 !important;
+        margin-bottom: 6px !important;
+        font-size: 14px !important;
+        color: #1e293b !important;
+        text-align: right !important;
+        order: 1 !important; 
+    }
+
 </style>
 
 @endsection
