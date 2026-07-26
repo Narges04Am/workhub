@@ -17,3 +17,4 @@ return new class extends Migration
         DB::statement("ALTER TABLE bookings MODIFY status ENUM('pending', 'paid', 'cancelled') DEFAULT 'pending'");
     }
 };
+

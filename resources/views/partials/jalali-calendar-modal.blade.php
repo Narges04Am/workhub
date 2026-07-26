@@ -5,7 +5,6 @@
     $currD = $nowJalali->getDay();
 @endphp
 
-<!-- Modal Structure -->
 <div id="calendarModal" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.5); z-index:9999; align-items:center; justify-content:center;">
     <div style="background:white; border-radius:16px; max-width:380px; width:90%; padding:20px; position:relative; box-shadow: 0 10px 25px rgba(0,0,0,0.2);">
         <button type="button" onclick="closeCalendar()" style="position:absolute; top:12px; left:15px; background:none; border:none; font-size:20px; cursor:pointer; color:#666;">✕</button>

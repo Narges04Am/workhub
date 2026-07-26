@@ -42,9 +42,9 @@
 
                 @if(!request()->routeIs('dashboard'))
                
-                        <a href="{{ route('dashboard') }}" class="dashboard-btn">
-                             داشبورد
-                        </a>
+                    <a href="{{ route('dashboard') }}" class="dashboard-btn">
+                         داشبورد
+                    </a>
 
                 @endif
 
@@ -55,7 +55,7 @@
                     </button>
                 </form>
 
-            @else
+                @else
 
                 <a href="{{ route('login') }}" class="login-btn">
                      ورود

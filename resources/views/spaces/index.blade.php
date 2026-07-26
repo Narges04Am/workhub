@@ -116,7 +116,6 @@
 
     @include('partials.footer')
 
-    <!-- فراخوانی مودال تقویم اختصاصی -->
     @include('partials.jalali-calendar-modal')
 
     <script>

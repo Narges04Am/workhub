@@ -85,6 +85,8 @@ Route::middleware(['auth', 'admin'])->prefix('admin')->name('admin.')->group(fun
     Route::get('/contacts/{contact}', [ContactController::class, 'show'])->name('contacts.show');
     Route::delete('/contacts/{contact}', [ContactController::class, 'destroy'])->name('contacts.destroy');
 });
+
+
 Route::get('/convert-to-jalali', function(Request $request) {
     $date = $request->date;
     $jalali = jdate($date);
@@ -92,4 +94,8 @@ Route::get('/convert-to-jalali', function(Request $request) {
         'jalali' => $jalali->format('Y/m/d')
     ]);
 });
+
+Route::get('/spaces/{space}/availability', [SpaceController::class, 'getAvailability'])->name('spaces.availability');
+
+
 require __DIR__ . '/auth.php';

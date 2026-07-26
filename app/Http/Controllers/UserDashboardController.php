@@ -19,19 +19,26 @@ class UserDashboardController extends Controller
             ->orderBy('start_datetime', 'desc')
             ->get();
 
+        // رزروهای فعال = paid و الان در حال برگزاری
         $activeBookings = $allBookings->filter(function ($booking) use ($now) {
+            $start = Carbon::parse($booking->start_datetime);
             $end = Carbon::parse($booking->end_datetime);
-            return $end->isFuture() && in_array($booking->status, ['approved', 'paid']);
+            return $booking->status === 'paid' 
+                && $start->lte($now) 
+                && $end->gte($now);
         });
 
+        // رزروهای در انتظار = pending (هر زمانی) یا paid با تاریخ آینده
         $pendingBookings = $allBookings->filter(function ($booking) use ($now) {
-            $end = Carbon::parse($booking->end_datetime);
-            return $end->isFuture() && $booking->status === 'pending';
+            $start = Carbon::parse($booking->start_datetime);
+            return $booking->status === 'pending' 
+                || ($booking->status === 'paid' && $start->gt($now));
         });
 
+        // رزروهای تمام شده = paid و تاریخ پایان گذشته
         $completedBookings = $allBookings->filter(function ($booking) use ($now) {
             $end = Carbon::parse($booking->end_datetime);
-            return $end->isPast();
+            return $booking->status === 'paid' && $end->lt($now);
         });
 
         $stats = [
@@ -42,7 +49,13 @@ class UserDashboardController extends Controller
             'total_price' => $allBookings->sum('total_price'),
         ];
 
-        $upcomingBooking = $activeBookings
+        // نزدیک‌ترین رزرو آینده (برای نمایش در کارت بالا)
+        $upcomingBooking = $allBookings
+            ->filter(function ($booking) use ($now) {
+                $start = Carbon::parse($booking->start_datetime);
+                return ($booking->status === 'pending' || $booking->status === 'paid') 
+                    && $start->gt($now);
+            })
             ->sortBy('start_datetime')
             ->first();
 
@@ -61,25 +74,37 @@ class UserDashboardController extends Controller
             'monthly' => $allBookings->where('booking_type', 'monthly')->count(),
         ];
 
+        // اضافه کردن وضعیت نمایشی به هر رزرو
         $bookings = $allBookings->map(function ($booking) use ($now) {
+            $start = Carbon::parse($booking->start_datetime);
             $end = Carbon::parse($booking->end_datetime);
-            $isActive = $end->isFuture() && in_array($booking->status, ['approved', 'paid']);
-            $isPending = $end->isFuture() && $booking->status === 'pending';
-            $isCompleted = $end->isPast();
 
-            $booking->status_display = match (true) {
-                $isActive   => 'active',
-                $isPending  => 'pending',
-                $isCompleted => 'completed',
-                default     => 'unknown',
-            };
-
-            $booking->status_label = match (true) {
-                $isActive   => 'فعال',
-                $isPending  => 'در انتظار',
-                $isCompleted => 'تمام شده',
-                default     => 'نامشخص',
-            };
+            // تعیین وضعیت نمایشی
+            if ($booking->status === 'pending') {
+                // همه pending ها "در انتظار" هستن
+                $booking->status_display = 'pending';
+                $booking->status_label = 'در انتظار';
+            } elseif ($booking->status === 'paid') {
+                if ($end->lt($now)) {
+                    // تاریخ پایان گذشته = تمام شده
+                    $booking->status_display = 'completed';
+                    $booking->status_label = 'تمام شده';
+                } elseif ($start->lte($now) && $end->gte($now)) {
+                    // الان در حال برگزاری = فعال
+                    $booking->status_display = 'active';
+                    $booking->status_label = 'فعال';
+                } elseif ($start->gt($now)) {
+                    // تاریخ شروع آینده = در انتظار
+                    $booking->status_display = 'upcoming';
+                    $booking->status_label = 'در انتظار';
+                } else {
+                    $booking->status_display = 'completed';
+                    $booking->status_label = 'تمام شده';
+                }
+            } else {
+                $booking->status_display = 'unknown';
+                $booking->status_label = 'نامشخص';
+            }
 
             return $booking;
         });

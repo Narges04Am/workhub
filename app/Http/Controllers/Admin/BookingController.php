@@ -45,7 +45,7 @@ class BookingController extends Controller
                 ->with('error', 'این رزرو قبلاً لغو شده است.');
         }
 
-        if ($booking->status == 'completed') {
+        if ($booking->status == 'paid' && $booking->end_datetime < Carbon::now()) {
             return redirect()->route('admin.bookings.index')
                 ->with('error', 'این رزرو انجام شده و قابل لغو نیست.');
         }
@@ -56,17 +56,34 @@ class BookingController extends Controller
             ->with('success', 'رزرو با موفقیت لغو شد.');
     }
 
- 
     public function confirm(Booking $booking)
-{
-    if ($booking->status != 'pending') {
+    {
+        if ($booking->status != 'pending') {
+            return redirect()->route('admin.bookings.index')
+                ->with('error', 'این رزرو در وضعیت قابل تأیید نیست.');
+        }
+
+        $booking->update(['status' => 'paid']);
+        
         return redirect()->route('admin.bookings.index')
-            ->with('error', 'این رزرو در وضعیت قابل تأیید نیست.');
+            ->with('success', 'رزرو با موفقیت تأیید شد.');
     }
 
-    $booking->update(['status' => 'paid']); 
-    
-    return redirect()->route('admin.bookings.index')
-        ->with('success', 'رزرو با موفقیت تأیید شد.');
-}
+    public function complete(Booking $booking)
+    {
+        if ($booking->status != 'paid') {
+            return redirect()->route('admin.bookings.index')
+                ->with('error', 'فقط رزروهای پرداخت شده قابل تکمیل هستند.');
+        }
+
+        if ($booking->end_datetime > Carbon::now()) {
+            return redirect()->route('admin.bookings.index')
+                ->with('error', 'زمان رزرو هنوز تمام نشده است.');
+        }
+
+        $booking->update(['status' => 'completed']);
+        
+        return redirect()->route('admin.bookings.index')
+            ->with('success', 'رزرو با موفقیت تکمیل شد.');
+    }
 }

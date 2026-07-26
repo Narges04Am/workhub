@@ -9,7 +9,8 @@ class PaymentController extends Controller
 {
     public function show(Booking $booking)
     {
-        return view('payment.show', compact('booking'));
+        $space = $booking->space;
+        return view('payment.show', compact('booking', 'space'));
     }
 
     public function pay(Request $request, Booking $booking)
@@ -24,7 +25,20 @@ class PaymentController extends Controller
                 ->with('error', 'این رزرو لغو شده است.');
         }
 
-        $booking->update(['status' => 'paid']);
+        $paymentMethod = $request->payment_method;
+
+        if ($paymentMethod == 'cash') {
+            $booking->update([
+                'status' => 'pending'
+            ]);
+
+            return redirect()->route('payment.success', $booking)
+                ->with('success', 'رزرو شما با موفقیت ثبت شد. لطفاً مبلغ را در محل پرداخت کنید.');
+        }
+
+        $booking->update([
+            'status' => 'paid'
+        ]);
         
         return redirect()->route('payment.success', $booking)
             ->with('success', 'پرداخت با موفقیت انجام شد.');

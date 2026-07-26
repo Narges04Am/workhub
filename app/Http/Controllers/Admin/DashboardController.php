@@ -11,6 +11,7 @@ class DashboardController extends Controller
 {
     public function index()
     {
+        $income = Booking::where('status','paid')->sum('total_price');
         $usersCount = User::count();
         $spacesCount = Space::count();
         $bookingsCount = Booking::count();
@@ -25,7 +26,9 @@ class DashboardController extends Controller
             'spacesCount',
             'bookingsCount',
             'activeSpaces',
-            'recentBookings'
+            'recentBookings',
+            'income'
         ));
     }
+
 }

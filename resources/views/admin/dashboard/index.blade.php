@@ -46,6 +46,14 @@
         </div>
     </div>
 
+          <div class="stat-card">
+            <div class="stat-top">
+                <div class="stat-number">{{$income}}</div>
+                    <span class="icon"><img src="{{ asset('images/icons/income.png') }}" alt="درآمدها" width="50"></span>
+            </div>
+            <div class="stat-label">درآمدها</div>
+        </div>
+
     <div class="card">
         <div class="card-header">
             <h3>رزروهای اخیر</h3>

@@ -371,6 +371,18 @@
             background: var(--red-bg);
             color: var(--red);
         }
+        .booking-label.pending {
+            background: var(--yellow-bg);
+            color: var(--yellow);
+        }
+        .booking-label.upcoming {
+            background: var(--blue-bg);
+            color: var(--blue);
+        }
+        .booking-label.cancelled {
+            background: var(--red-bg);
+            color: var(--red);
+        }
 
         .space-type-badge-sm {
             font-size: 10px;
@@ -549,6 +561,34 @@
                     @if(isset($upcomingBooking) && $upcomingBooking)
                         @php
                             $upcoming = $upcomingBooking;
+                            $now = \Carbon\Carbon::now();
+                            $start = \Carbon\Carbon::parse($upcoming->start_datetime);
+                            $end = \Carbon\Carbon::parse($upcoming->end_datetime);
+
+                            if ($upcoming->status === 'pending') {
+                                $statusDisplay = 'pending';
+                                $statusLabel = 'در انتظار';
+                                $statusClass = 'pending';
+                                $badgeText = 'در انتظار پرداخت';
+                            } elseif ($upcoming->status === 'paid') {
+                                if ($end->lt($now)) {
+                                    $statusDisplay = 'completed';
+                                    $statusLabel = 'تمام شده';
+                                    $statusClass = 'completed';
+                                    $badgeText = 'آخرین رزرو';
+                                } else {
+                                    $statusDisplay = 'active';
+                                    $statusLabel = 'فعال';
+                                    $statusClass = 'active';
+                                    $badgeText = 'نزدیک‌ترین زمان حضور';
+                                }
+                            } else {
+                                $statusDisplay = 'unknown';
+                                $statusLabel = 'نامشخص';
+                                $statusClass = 'completed';
+                                $badgeText = 'رزرو';
+                            }
+
                             $spaceType = $upcoming->space->type ?? 'unknown';
                             $typeClass = match($spaceType) {
                                 'desk' => 'desk',
@@ -562,15 +602,12 @@
                                 'meeting_room' => 'اتاق جلسه',
                                 default => $spaceType
                             };
-                            $isActive = $upcoming->status_display === 'active';
-                            $statusLabel = $isActive ? 'فعال' : 'تمام شده';
-                            $statusClass = $isActive ? 'active' : 'completed';
                         @endphp
                         <div class="upcoming-ticket">
                             <div class="ticket-info">
                                 <div class="ticket-icon">🎟️</div>
                                 <div class="ticket-details">
-                                    <span class="upcoming-badge">{{ $isActive ? 'نزدیک‌ترین زمان حضور' : 'آخرین رزرو' }}</span>
+                                    <span class="upcoming-badge">{{ $badgeText }}</span>
                                     <h4>{{ $upcoming->space->name }}</h4>
                                     <div class="ticket-meta">
                                         <span>⏱️ {{ \Morilog\Jalali\Jalalian::fromCarbon(\Carbon\Carbon::parse($upcoming->start_datetime))->format('Y/m/d H:i') }}</span>
@@ -604,6 +641,7 @@
                         <div class="filter-tabs">
                             <button class="filter-tab active" onclick="filterBookings('all', this)">همه</button>
                             <button class="filter-tab" onclick="filterBookings('active', this)">🟢 فعال</button>
+                            <button class="filter-tab" onclick="filterBookings('pending', this)">⏳ در انتظار</button>
                             <button class="filter-tab" onclick="filterBookings('completed', this)">🔴 تمام شده</button>
                         </div>
 
@@ -624,6 +662,30 @@
                                     <tbody>
                                         @foreach($bookings as $booking)
                                             @php
+                                                $now = \Carbon\Carbon::now();
+                                                $start = \Carbon\Carbon::parse($booking->start_datetime);
+                                                $end = \Carbon\Carbon::parse($booking->end_datetime);
+
+                                                if ($booking->status === 'pending') {
+                                                    $statusDisplay = 'pending';
+                                                    $statusLabel = 'در انتظار';
+                                                    $statusClass = 'pending';
+                                                } elseif ($booking->status === 'paid') {
+                                                    if ($end->lt($now)) {
+                                                        $statusDisplay = 'completed';
+                                                        $statusLabel = 'تمام شده';
+                                                        $statusClass = 'completed';
+                                                    } else {
+                                                        $statusDisplay = 'active';
+                                                        $statusLabel = 'فعال';
+                                                        $statusClass = 'active';
+                                                    }
+                                                } else {
+                                                    $statusDisplay = 'unknown';
+                                                    $statusLabel = 'نامشخص';
+                                                    $statusClass = 'completed';
+                                                }
+
                                                 $spaceType = $booking->space->type ?? 'unknown';
                                                 $typeClass = match($spaceType) {
                                                     'desk' => 'desk',
@@ -637,9 +699,6 @@
                                                     'meeting_room' => 'اتاق جلسه',
                                                     default => $spaceType
                                                 };
-                                                $statusDisplay = $booking->status_display ?? 'completed';
-                                                $statusLabel = $statusDisplay === 'active' ? 'فعال' : 'تمام شده';
-                                                $statusClass = $statusDisplay === 'active' ? 'active' : 'completed';
                                             @endphp
                                             <tr class="booking-row" data-status="{{ $statusDisplay }}">
                                                 <td>{{ $booking->space->name }}</td>
@@ -710,29 +769,32 @@
 
                     </div>
 
-                    @if(isset($typeStats) && count($typeStats) > 0)
+                    @if(isset($spaceStats) && count($spaceStats) > 0)
                         <div style="margin-top: 8px;">
                             <h3 style="font-size: 13px; font-weight: 600; color: var(--text-secondary); margin-bottom: 8px;">🏢 بر اساس نوع فضا</h3>
                             <div style="display: flex; flex-direction: column; gap: 6px;">
-                                @php
-                                    $spaceTypeLabels = [
-                                        'desk' => 'میز اشتراکی',
-                                        'private_office' => 'دفتر خصوصی',
-                                        'meeting_room' => 'اتاق جلسه',
-                                    ];
-                                @endphp
-                                @foreach($spaceTypeLabels as $key => $label)
+                                @foreach($spaceStats as $stat)
                                     @php
-                                        $count = $bookings->filter(function($b) use ($key) {
-                                            return ($b->space->type ?? '') === $key;
-                                        })->count();
+                                        $typeClass = match($stat['type']) {
+                                            'desk' => 'desk',
+                                            'private_office' => 'office',
+                                            'meeting_room' => 'meeting',
+                                            default => ''
+                                        };
+                                        $typeLabel = match($stat['type']) {
+                                            'desk' => 'میز اشتراکی',
+                                            'private_office' => 'دفتر خصوصی',
+                                            'meeting_room' => 'اتاق جلسه',
+                                            default => $stat['name']
+                                        };
                                     @endphp
-                                    @if($count > 0)
-                                        <div style="display: flex; justify-content: space-between; align-items: center; background: var(--bg-white); padding: 8px 14px; border-radius: 8px; border: 1px solid var(--border-color); font-size: 13px;">
-                                            <span style="font-weight: 500; color: var(--text-primary);">{{ $label }}</span>
-                                            <span style="font-weight: 600; color: var(--primary);">{{ $count }} رزرو</span>
-                                        </div>
-                                    @endif
+                                    <div style="display: flex; justify-content: space-between; align-items: center; background: var(--bg-white); padding: 8px 14px; border-radius: 8px; border: 1px solid var(--border-color); font-size: 13px;">
+                                        <span style="font-weight: 500; color: var(--text-primary);">
+                                            <span class="space-type-badge-sm {{ $typeClass }}">{{ $typeLabel }}</span>
+                                            {{ $stat['name'] }}
+                                        </span>
+                                        <span style="font-weight: 600; color: var(--primary);">{{ $stat['count'] }} رزرو</span>
+                                    </div>
                                 @endforeach
                             </div>
                         </div>
@@ -783,7 +845,12 @@
                 if (status === 'all') {
                     row.style.display = '';
                 } else {
-                    row.style.display = row.dataset.status === status ? '' : 'none';
+                    const rowStatus = row.dataset.status;
+                    if (status === 'pending') {
+                        row.style.display = (rowStatus === 'pending' || rowStatus === 'upcoming') ? '' : 'none';
+                    } else {
+                        row.style.display = rowStatus === status ? '' : 'none';
+                    }
                 }
             });
         }
